@@ -1,1 +1,92 @@
-# kiwi-sanitaryware
+# Kiwi Sanitaryware — Website
+
+Marketing site for Kiwi Sanitaryware™ (Made in Bharat).
+Built with Vite + React + TypeScript, Tailwind CSS, Framer Motion, Lenis, Embla Carousel and lucide-react.
+It builds to plain static files with no server, so it can be hosted free on Netlify.
+
+**The golden rule of this site:** nothing fake is ever shown. If a value or a photo has not been supplied, the
+matching row, tile or section simply does not render. Add the file or the value, rebuild, and it appears.
+
+---
+
+## 1. Run it locally
+
+You need Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+## 2. Settings — `src/config.ts`
+
+Every value you will ever need to swap lives in this one file.
+
+| Constant | What it does | If left empty |
+|---|---|---|
+| `SITE_URL` | The live domain, e.g. `https://kiwisanitaryware.in`. Used for the share image, canonical URL and structured data. | Must always be set. |
+| `PHONE` | Phone number, e.g. `+91 98765 43210`. | No phone row anywhere. |
+| `WHATSAPP` | WhatsApp number, digits with country code, e.g. `919876543210`. | WhatsApp links open WhatsApp without a recipient. |
+| `EMAIL` | Contact email. | — |
+| `FORMSPREE_ENDPOINT` | Form endpoint, e.g. `https://formspree.io/f/abcdwxyz`. | The form opens the visitor's email app with everything filled in. |
+| `CATALOGUE_URL` / `CATALOGUE_SIZE_LABEL` | The catalogue PDF in `public/catalogue/` and its size label. | — |
+| `WARRANTY_TEXT` | Warranty statement shown in the Support section. **Needs client input.** | The warranty line is not shown. |
+| `DEALER_REGIONS` | List of states/cities served, e.g. `['Gujarat', 'Maharashtra']`. | Coverage panel shows India + International only. |
+
+### Connect the enquiry form (free)
+
+1. Create a free account at formspree.io and make a new form.
+2. Copy its endpoint (`https://formspree.io/f/xxxxxxx`) into `FORMSPREE_ENDPOINT`.
+3. Rebuild and redeploy. Submissions arrive by email.
+
+## 3. Images — drop files into `src/assets/`
+
+Images are optimised automatically at build time: WebP in several sizes, a JPG fallback, and a tiny blurred
+preview that sharpens on load. Just drop in a large, good-quality JPG/PNG.
+
+| Folder / file | Purpose | If empty |
+|---|---|---|
+| `src/assets/hero/slide-1-…jpg`, `slide-2-…`, `slide-3-…` | Hero slider images (landscape, 2400px wide ideal). Keep the same file names to replace. | — |
+| `src/assets/hero/hero.mp4` | Hero video (muted loop). Replaces slide 1 automatically. Keep it under ~6 MB. | Image slide is used. |
+| `src/assets/products/<slug>.jpg` | One photo per product, portrait 4:5, closet centred, at least 800×1000px. File name = product slug in `src/data/products.ts`. | — |
+| `src/assets/about/` | One factory / craftsmanship photo (any name). | About section switches to a full-width text layout. |
+| `src/assets/trade.jpg` | Photo for the "For Architects & Dealers" tile. | Solid ink panel with text. |
+| `src/assets/social/` | Instagram tiles, named `1.jpg` … `6.jpg`, square. | Instagram section is hidden. |
+| `src/assets/certifications/` | Certification logos (PNG with transparent background), e.g. `bis.png`, `iso-9001.png`. **Only certificates Kiwi actually holds.** | Logo row is not shown. |
+| `src/assets/site/` | Catalogue cover, engineering diagram, home tile. | — |
+
+The share image for WhatsApp/Facebook/LinkedIn previews is `public/og-image.jpg` (1200×630).
+
+## 4. Change text and products
+
+- **Products:** `src/data/products.ts`. Each product is one line of data. Badges ("Rimless", "P-Trap option",
+  "Multi-trap") and the collection filters are worked out from the `trap` and `flush` text automatically.
+- **Categories** (Wash Basins etc.): `src/data/categories.ts`. Set a category live when products exist.
+- **Section text:** each section is a file in `src/sections/` — the words are plain text in the file.
+
+## 5. Build
+
+```bash
+npm run build
+```
+
+This creates the `dist/` folder. The home page is pre-rendered to real HTML (fast first load, better SEO).
+Other pages (`/collection`, `/collection/wash-basins`, `/privacy`…) are served by `dist/app.html` through the
+`dist/_redirects` file — Netlify reads it automatically. Don't delete either file.
+
+To preview the production build: `npm run preview` → http://localhost:4173.
+
+## 6. Deploy to Netlify (free)
+
+**Drag and drop:** go to app.netlify.com/drop and drag the `dist` folder onto the page.
+
+**Or connect a Git repo:** build command `npm run build`, publish directory `dist`.
+
+After you connect a domain, make sure `SITE_URL` in `src/config.ts` matches it, then rebuild.
+
+### Motion & accessibility notes
+
+Smooth scroll, parallax, Ken Burns zoom and hover movement all switch off for visitors with "reduce motion"
+enabled in their operating system; they see simple fades instead. Parallax is desktop-only.

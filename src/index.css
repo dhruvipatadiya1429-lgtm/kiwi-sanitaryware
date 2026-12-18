@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-porcelain font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, .font-display {
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    @apply bg-kiwiBlue text-white;
+  }
+  :focus-visible {
+    outline-color: theme('colors.kiwiBlue.DEFAULT');
+  }
+}
+
+/* Lenis recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Reduced motion: keep opacity fades, drop every movement (parallax, Ken Burns, hover transforms) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-scrollhint {
+    animation: none !important;
+  }
+  .group:hover img,
+  .group:focus-within img {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
