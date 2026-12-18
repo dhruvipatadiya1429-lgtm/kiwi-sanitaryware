@@ -214,3 +214,44 @@ object {
 @keyframes flush-mstep-2 { 0%, 18% { opacity: 0; } 20%, 43% { opacity: 1; background: #e7eff8; } 45%, 100% { opacity: 0; } }
 @keyframes flush-mstep-3 { 0%, 42% { opacity: 0; } 44%, 71% { opacity: 1; background: #e7eff8; } 73%, 100% { opacity: 0; } }
 @keyframes flush-mstep-4 { 0%, 72% { opacity: 0; } 74%, 98% { opacity: 1; background: #e7eff8; } 100% { opacity: 0; } }
+
+/* ── Homepage hero (Hero.tsx). Pure CSS so slide 1 plays before JavaScript arrives.
+   Each slide entrance: the photo opens out of a growing circle from the centre (over the page
+   colour on first load, over the previous photo after that) while slowly zooming in,
+   then the text slides up from the left. */
+.hero-slide { position: absolute; inset: 0; opacity: 0; z-index: 0; }
+.hero-slide.is-active { opacity: 1; z-index: 2; }
+.hero-slide.is-prev { opacity: 1; z-index: 1; }
+.hero-media, .hero-zoom { position: absolute; inset: 0; overflow: hidden; }
+.hero-zoom > picture { display: contents; }
+.hero-img { object-position: var(--pos-m); }
+@media (min-width: 768px) { .hero-img { object-position: var(--pos-d); } }
+
+.hero-slide.is-active .hero-media { animation: hero-circle 1200ms cubic-bezier(0.5, 0, 0.2, 1) both; }
+.hero-slide.is-active .hero-zoom { animation: hero-zoom 8400ms cubic-bezier(0.2, 0.2, 0.4, 1) both; }
+.hero-slide.is-prev .hero-zoom { transform: scale(1.12); }
+
+.hero-slide.is-active .hero-in {
+  animation: hero-text 950ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(750ms + var(--i, 0) * 120ms);
+}
+.hero-slide.is-prev .hero-in { animation: hero-text-out 450ms ease-in both; }
+.hero-slide:not(.is-active):not(.is-prev) .hero-in { opacity: 0; }
+
+.hero-bar { animation: hero-bar 7000ms linear both; }
+.hero.is-paused :is(.hero-zoom, .hero-bar, .hero-in, .hero-media) { animation-play-state: paused !important; }
+
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-circle { from { clip-path: circle(6% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes hero-text { from { opacity: 0; transform: translate3d(-64px, 18px, 0); } to { opacity: 1; transform: none; } }
+@keyframes hero-text-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(32px, 0, 0); } }
+@keyframes hero-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Reduced motion: no zoom, no wipe, no sliding. Gentle fades only. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide .hero-zoom { animation: none !important; transform: none !important; }
+  .hero-slide.is-active .hero-media { animation: hero-fade 800ms ease-out both; }
+  .hero-slide.is-active .hero-in { animation: hero-fade 600ms ease-out both; animation-delay: 150ms; }
+  .hero-slide.is-prev .hero-in { animation: none; opacity: 0; }
+}

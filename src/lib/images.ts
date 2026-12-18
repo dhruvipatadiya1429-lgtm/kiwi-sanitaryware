@@ -4,6 +4,7 @@
  *
  * Drop files into the folders and they're picked up automatically:
  *   src/assets/products/        <slug>.jpg  (e.g. k104x-vega.jpg)
+ *   src/assets/hero/            homepage hero photos (slide-1-…, slide-2-…)
  *   src/assets/site/            fixed site images
  *   src/assets/about/           any photo → shown in the About section
  *   src/assets/social/          Instagram tiles (section hidden when empty)
@@ -33,6 +34,11 @@ const groups: [UrlMap, UrlMap][] = [
   [
     import.meta.glob(['/src/assets/site/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', '/src/assets/about/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', '/src/assets/trade.{jpg,jpeg,png,webp,JPG,JPEG,PNG}'], { eager: true, query: '?w=640;1024;1600&format=webp&quality=78&as=srcset', import: 'default' }) as UrlMap,
     import.meta.glob(['/src/assets/site/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', '/src/assets/about/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', '/src/assets/trade.{jpg,jpeg,png,webp,JPG,JPEG,PNG}'], { eager: true, query: '?w=1600&format=jpg&quality=78', import: 'default' }) as UrlMap,
+  ],
+  [
+    // hero: full-screen, so larger sizes for wide laptop screens
+    import.meta.glob('/src/assets/hero/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=768;1280;1920&format=webp&quality=72&as=srcset', import: 'default' }) as UrlMap,
+    import.meta.glob('/src/assets/hero/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=1600&format=jpg&quality=74', import: 'default' }) as UrlMap,
   ],
   [
     import.meta.glob('/src/assets/social/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=320;640&format=webp&quality=75&as=srcset', import: 'default' }) as UrlMap,

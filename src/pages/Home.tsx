@@ -5,8 +5,8 @@ import Catalogue from '../sections/Catalogue'
 import DealerLocator from '../sections/DealerLocator'
 import Engineering from '../sections/Engineering'
 import Enquiry from '../sections/Enquiry'
+import Hero from '../sections/Hero'
 import InstagramStrip from '../sections/InstagramStrip'
-import Intro from '../sections/Intro'
 import Manufacturing from '../sections/Manufacturing'
 import SignatureCollection from '../sections/SignatureCollection'
 import Trust from '../sections/Trust'
@@ -16,7 +16,8 @@ export default function Home() {
   usePageTitle()
   return (
     <>
-      <Intro />
+      <Hero />
+      <CurveDivider tight className="bg-porcelain" />
       <AudienceTiles />
       <Manufacturing />
       <SignatureCollection />

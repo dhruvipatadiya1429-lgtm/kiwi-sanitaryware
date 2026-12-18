@@ -25,7 +25,7 @@ export default function Footer() {
             <p className="mt-6 max-w-xs font-display text-2xl font-light leading-snug text-white/90">Art In Every Curve.</p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-[1fr_1fr_1fr_1.35fr] md:col-span-8">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.35fr)] md:col-span-8 md:gap-6 lg:gap-10">
             <Col title="Explore">
               {categories.map((c) => (
                 <FLink key={c.slug} to={c.href}>
@@ -50,7 +50,7 @@ export default function Footer() {
                 <span className="text-[13px]">{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</span>
               </FLink>
               {phoneHref() && <FLink href={phoneHref()!}>{PHONE}</FLink>}
-              <li className="flex gap-3 pt-2">
+              <li className="flex flex-wrap gap-3 pt-2">
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:bg-white hover:text-ink">
                   <InstagramIcon className="h-4 w-4" />
                 </a>
