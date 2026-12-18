@@ -62,9 +62,9 @@ export default function Explore() {
               All 15 one-piece closets <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </Reveal>
-          <RevealGroup as="ul" className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <RevealGroup as="ul" className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {showcase.map((p) => (
-              <RevealItem as="li" key={p.slug}>
+              <RevealItem as="li" key={p.slug} className="w-[80%] shrink-0 snap-start sm:w-auto">
                 <ProductCard product={p} />
               </RevealItem>
             ))}

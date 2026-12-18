@@ -32,14 +32,15 @@ export default function SignatureCollection() {
           </div>
         </Reveal>
 
-        <RevealGroup as="ul" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+        {/* Phones: swipeable row (16px text needs the width). Tablet and up: the grid. */}
+        <RevealGroup as="ul" aria-label="Signature Collection models" className="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 xl:grid-cols-4">
           {products.map((p) => (
-            <RevealItem as="li" key={p.slug}>
+            <RevealItem as="li" key={p.slug} className="w-[80%] shrink-0 snap-start sm:w-auto">
               <ProductCard product={p} />
             </RevealItem>
           ))}
           {/* 16th tile completes the 2- and 4-column grids; hidden at 3 columns where 15 already fits */}
-          <RevealItem as="li" className="md:hidden xl:block">
+          <RevealItem as="li" className="w-[80%] shrink-0 snap-start sm:w-auto md:hidden xl:block">
             <div className="flex h-full flex-col justify-between rounded-[20px] bg-ink p-5 text-white sm:p-7">
               <p className="font-display text-2xl font-light leading-tight sm:text-[28px]">
                 Need help choosing a model?

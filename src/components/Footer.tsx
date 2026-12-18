@@ -45,9 +45,9 @@ export default function Footer() {
               <FLink href="/#dealers" onClick={section('#dealers')}>Find a Dealer</FLink>
               <FLink href={whatsappLink()} external>WhatsApp</FLink>
             </Col>
-            <Col title="Connect">
+            <Col title="Connect" className="col-span-2 sm:col-span-1">
               <FLink href={`mailto:${EMAIL}`}>
-                <span className="break-words text-[13px] [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">{EMAIL}</span>
+                <span className="text-[13px]">{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</span>
               </FLink>
               {phoneHref() && <FLink href={phoneHref()!}>{PHONE}</FLink>}
               <li className="flex gap-3 pt-2">
@@ -81,11 +81,11 @@ export default function Footer() {
   )
 }
 
-function Col({ title, children }: { title: string; children: ReactNode }) {
+function Col({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">{title}</h3>
-      <ul className="space-y-3 text-[14px] text-white/85">{children}</ul>
+      <ul className="space-y-0 text-[14px] text-white/85 md:space-y-3">{children}</ul>
     </div>
   )
 }

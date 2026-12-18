@@ -18,10 +18,12 @@ type Props = {
   onClick?: MouseEventHandler
   /** Large lines shown at the top of the ink panel when there's no image */
   panelLines?: string[]
+  /** In the first screen: load immediately instead of lazily */
+  priority?: boolean
 }
 
 /** Large tile. Hover: image zoom 1.06, overlay deepens 10%, caption rises 8px — 400ms. */
-export default function ImageTile({ title, kicker, body, cta, image, alt, ratio = '4 / 5', to, href, onClick, panelLines = [] }: Props) {
+export default function ImageTile({ title, kicker, body, cta, image, alt, ratio = '4 / 5', to, href, onClick, panelLines = [], priority = false }: Props) {
   const content = (
     <>
       {image ? (
@@ -33,6 +35,7 @@ export default function ImageTile({ title, kicker, body, cta, image, alt, ratio 
             tone="dark"
             sizes="(min-width: 768px) 50vw, 100vw"
             zoomMs={400}
+            priority={priority}
             className="w-full"
             imgClassName="motion-safe:group-hover:scale-[1.06]"
           />

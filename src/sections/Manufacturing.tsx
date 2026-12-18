@@ -63,7 +63,7 @@ export default function Manufacturing() {
             ))}
           </RevealGroup>
           <Reveal className="mt-14 md:mt-20">
-            <blockquote className="mx-auto max-w-4xl border-t border-sage pt-10 text-center font-display text-2xl font-light italic leading-snug text-ink md:text-4xl">
+            <blockquote className="mx-auto max-w-4xl border-t border-sage pt-10 text-center font-display text-2xl font-light leading-snug text-ink md:text-4xl">
               {vision}
             </blockquote>
           </Reveal>
@@ -99,7 +99,7 @@ export default function Manufacturing() {
               </ul>
             </Reveal>
             <Reveal delay={0.15}>
-              <blockquote className="mt-8 border-l-2 border-sage pl-5 font-display text-xl font-light italic leading-snug text-ink">{vision}</blockquote>
+              <blockquote className="mt-8 border-l-2 border-sage pl-5 font-display text-xl font-light leading-snug text-ink">{vision}</blockquote>
               <div className="mt-9">{discover}</div>
             </Reveal>
           </div>

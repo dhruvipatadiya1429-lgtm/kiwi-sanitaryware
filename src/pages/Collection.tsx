@@ -69,7 +69,7 @@ export default function Collection() {
           </div>
 
           {list.length ? (
-            <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {list.map((p, i) => (
                 <li key={p.slug}>
                   <ProductCard product={p} priority={i < 4} />

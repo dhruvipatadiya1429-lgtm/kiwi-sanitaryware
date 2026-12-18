@@ -39,8 +39,7 @@ html.lenis body {
 
 /* Reduced motion: keep opacity fades, drop every movement (parallax, Ken Burns, hover transforms) */
 @media (prefers-reduced-motion: reduce) {
-  .animate-kenburns,
-  .animate-scrollhint {
+  .animate-rise {
     animation: none !important;
   }
   .group:hover img,
@@ -51,5 +50,43 @@ html.lenis body {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+}
+
+/* Embeds never wider than their container (images/video are already handled by Tailwind's base styles). */
+iframe,
+embed,
+object {
+  max-width: 100%;
+}
+
+/*
+ * PHONES ONLY (below 768px). Desktop and tablet layouts are untouched.
+ * 1. Body copy at least 16px. Small uppercase labels (eyebrows, badges, button text) are
+ *    deliberately excluded: they are labels, not reading text.
+ * 2. Form fields at 16px, which also stops iPhone Safari zooming in when a field is tapped.
+ * 3. Every tap target at least 44 × 44px.
+ */
+@media (max-width: 767px) {
+  :is(.text-xs, .text-sm, .text-\[12px\], .text-\[13px\], .text-\[14px\], .text-\[15px\]):not(.uppercase) {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  :is(a, button, summary, select, input:not([type='checkbox'], [type='radio'], [type='hidden']), [role='button']):not(.sr-only) {
+    min-height: 44px;
+  }
+  :is(a, button, summary, [role='button']):not(.sr-only) {
+    min-width: 44px;
+  }
+  /* Footer and other list links are inline text: give them a full-height tap area. */
+  footer a,
+  li > a {
+    display: inline-flex;
+    align-items: center;
   }
 }

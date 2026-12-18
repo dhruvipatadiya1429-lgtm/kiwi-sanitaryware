@@ -3,7 +3,6 @@
  * responsive WebP (with a JPG/PNG fallback) plus a tiny inline blur placeholder.
  *
  * Drop files into the folders and they're picked up automatically:
- *   src/assets/hero/            slide-*.jpg, optional hero.mp4
  *   src/assets/products/        <slug>.jpg  (e.g. k104x-vega.jpg)
  *   src/assets/site/            fixed site images
  *   src/assets/about/           any photo → shown in the About section
@@ -27,10 +26,6 @@ type UrlMap = Record<string, string>
 const lqip = import.meta.glob('/src/assets/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=24&format=webp&quality=35&inline', import: 'default' }) as UrlMap
 
 const groups: [UrlMap, UrlMap][] = [
-  [
-    import.meta.glob('/src/assets/hero/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=768;1280;1920;2400&format=webp&quality=78&as=srcset', import: 'default' }) as UrlMap,
-    import.meta.glob('/src/assets/hero/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=1920&format=jpg&quality=78', import: 'default' }) as UrlMap,
-  ],
   [
     import.meta.glob('/src/assets/products/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=400;800&format=webp&quality=80&as=srcset', import: 'default' }) as UrlMap,
     import.meta.glob('/src/assets/products/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, query: '?w=800&format=jpg&quality=80', import: 'default' }) as UrlMap,
@@ -76,6 +71,3 @@ export const imagesIn = (folder: string): Picture[] =>
     .filter((p) => p.key.startsWith(`/src/assets/${folder}/`))
     .sort(byKey)
 
-/** Optional hero video: src/assets/hero/hero.mp4 */
-const videos = import.meta.glob('/src/assets/hero/hero.mp4', { eager: true, query: '?url', import: 'default' }) as UrlMap
-export const heroVideo: string | undefined = videos['/src/assets/hero/hero.mp4']

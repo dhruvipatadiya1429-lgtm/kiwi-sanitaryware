@@ -48,8 +48,6 @@ preview that sharpens on load. Just drop in a large, good-quality JPG/PNG.
 
 | Folder / file | Purpose | If empty |
 |---|---|---|
-| `src/assets/hero/slide-1-…jpg`, `slide-2-…`, `slide-3-…` | Hero slider images (landscape, 2400px wide ideal). Keep the same file names to replace. | — |
-| `src/assets/hero/hero.mp4` | Hero video (muted loop). Replaces slide 1 automatically. Keep it under ~6 MB. | Image slide is used. |
 | `src/assets/products/<slug>.jpg` | One photo per product, portrait 4:5, closet centred, at least 800×1000px. File name = product slug in `src/data/products.ts`. | — |
 | `src/assets/about/` | One factory / craftsmanship photo (any name). | About section switches to a full-width text layout. |
 | `src/assets/trade.jpg` | Photo for the "For Architects & Dealers" tile. | Solid ink panel with text. |
@@ -90,3 +88,11 @@ After you connect a domain, make sure `SITE_URL` in `src/config.ts` matches it, 
 
 Smooth scroll, parallax, Ken Burns zoom and hover movement all switch off for visitors with "reduce motion"
 enabled in their operating system; they see simple fades instead. Parallax is desktop-only.
+
+### Homepage opening and phones
+
+- The homepage opens with text only ("Art In Every Curve." + two buttons), no image slider. It appears instantly,
+  before any script runs, which is what makes the site feel fast on phones. Edit it in `src/sections/Intro.tsx`.
+- Below 768px wide, body text is at least 16px and every button/link is at least 44 × 44px (rules at the end of
+  `src/index.css`). Product cards become a swipeable row on the homepage and one card per row on `/collection`.
+  Tablet and desktop layouts are unaffected.

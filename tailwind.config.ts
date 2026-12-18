@@ -37,19 +37,13 @@ export default {
         out: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
-        kenburns: {
-          from: { transform: 'scale(1)' },
-          to: { transform: 'scale(1.08)' },
-        },
-        scrollhint: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(340%)' },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(20px)' },
+          to: { opacity: '1', transform: 'none' },
         },
       },
       animation: {
-        // 1.0 → 1.08 across the 6s slide duration
-        kenburns: 'kenburns 6s linear forwards',
-        scrollhint: 'scrollhint 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+        rise: 'rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both',
       },
     },
   },

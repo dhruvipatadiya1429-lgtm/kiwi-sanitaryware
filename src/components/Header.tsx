@@ -35,7 +35,7 @@ export default function Header() {
   const megaId = useId()
 
   const solid = scrolled || megaOpen || !overHero
-  const light = !solid // white text over the hero image
+  const light = false // the homepage opens on porcelain, not a photo: always dark text
 
   // close menus on route change
   useEffect(() => {

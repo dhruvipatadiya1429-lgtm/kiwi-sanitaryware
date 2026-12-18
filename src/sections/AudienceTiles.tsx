@@ -1,6 +1,5 @@
 import ImageTile from '../components/ImageTile'
 import { Container, Section } from '../components/Layout'
-import { RevealGroup, RevealItem } from '../components/Reveal'
 import { findImage } from '../lib/images'
 import { useSiteState } from '../lib/SiteState'
 
@@ -11,13 +10,13 @@ const tradeImage = findImage('trade')
 export default function AudienceTiles() {
   const { startEnquiry } = useSiteState()
   return (
-    <Section labelledBy="audience-heading" className="!pt-8 md:!pt-12">
+    <Section labelledBy="audience-heading" className="!pt-0">
       <Container>
         <h2 id="audience-heading" className="sr-only">
           Who we make for
         </h2>
-        <RevealGroup className="grid gap-5 md:grid-cols-2 md:gap-6">
-          <RevealItem>
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
+          <div className="animate-rise" style={{ animationDelay: '240ms' }}>
             <ImageTile
               to="/collection"
               kicker="Homeowners"
@@ -25,10 +24,11 @@ export default function AudienceTiles() {
               body="One-piece closets with calm silhouettes and easy-clean surfaces, crafted for discerning homeowners."
               cta="Explore the collection"
               image={homeImage}
+              priority
               alt="Kiwi pedestal wash basin, vessel basin and wall-hung WC in white ceramic on a sage green set"
             />
-          </RevealItem>
-          <RevealItem>
+          </div>
+          <div className="animate-rise" style={{ animationDelay: '320ms' }}>
             <ImageTile
               href="/#enquiry"
               onClick={(e) => {
@@ -45,8 +45,8 @@ export default function AudienceTiles() {
               panelLines={['Fair pricing.', 'Long-term partnerships.', 'Domestic & export supply.']}
               alt="Kiwi Sanitaryware products specified in an architectural project"
             />
-          </RevealItem>
-        </RevealGroup>
+          </div>
+        </div>
       </Container>
     </Section>
   )
