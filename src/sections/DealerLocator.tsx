@@ -60,7 +60,7 @@ export default function DealerLocator() {
                   autoComplete="address-level2"
                   aria-invalid={!!error}
                   aria-describedby={error ? 'dealer-city-err' : undefined}
-                  className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-ink-soft/70"
+                  className="w-0 min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-ink-soft/70"
                 />
                 <Button type="submit" className="!min-h-[44px] !px-5" icon={null}>
                   Find a Dealer

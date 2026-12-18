@@ -64,6 +64,11 @@ The share image for WhatsApp/Facebook/LinkedIn previews is `public/og-image.jpg`
 - **Categories** (Wash Basins etc.): `src/data/categories.ts`. Set a category live when products exist.
 - **Section text:** each section is a file in `src/sections/` — the words are plain text in the file.
 
+## Home-screen icon ("app" install)
+
+Visitors can add the site to their phone's home screen (iPhone: Share → Add to Home Screen; Android: menu → Add to Home screen / Install app). It opens full-screen with the Kiwi "K" icon, but it is still the website: not an App Store or Play Store app, and it needs internet.
+Files: `public/site.webmanifest`, `public/icons/*`, `public/favicon.svg`. To change the icon, replace those PNGs (180×180 apple-touch-icon, 192×192, 512×512, and a 512×512 "maskable" version with extra padding).
+
 ## 5. Build
 
 ```bash
