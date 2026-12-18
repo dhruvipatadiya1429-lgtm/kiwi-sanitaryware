@@ -126,7 +126,7 @@ export default function Enquiry() {
           <Reveal className="md:col-span-5">
             <Eyebrow className="text-kiwiBlue">Enquiry</Eyebrow>
             <h2 id="enquiry-heading" className="font-display text-4xl font-light leading-[1.05] tracking-[-0.015em] md:text-6xl">
-              Partner With Kiwi.
+              Get in Touch.
             </h2>
             <p className="mt-6 max-w-md text-[16px] leading-relaxed text-ink-soft">
               For dealership, distribution, project or product enquiries, share a few details and our team will get back
