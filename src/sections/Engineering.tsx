@@ -2,8 +2,15 @@ import { Droplets, Factory, Route, Waves, type LucideIcon } from 'lucide-react'
 import { Container, Eyebrow, Section } from '../components/Layout'
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal'
 import CountUp from '../components/CountUp'
-import SmartImage from '../components/SmartImage'
+import FlushAnimation from '../components/FlushAnimation'
 import { findImage } from '../lib/images'
+
+/** Optional real video from Kiwi: drop it in src/assets/engineering/how-it-works.mp4 and it replaces the animation. */
+const videos = import.meta.glob('/src/assets/engineering/how-it-works.mp4', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+const flushVideo = videos['/src/assets/engineering/how-it-works.mp4']
+const diagram = findImage('site/how-it-works')
+const diagramAlt =
+  'Cross-section diagram of a Kiwi one-piece closet showing water tank, inlet, 4D flush, toilet bowl, water surface area, siphon, trapway and outlet'
 
 const features: { icon: LucideIcon; title: string; line: string }[] = [
   { icon: Waves, title: 'Rimless Wash-Down & 4D Flush', line: 'Powerful, hygienic flushing.' },
@@ -29,15 +36,21 @@ export default function Engineering() {
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-7">
             <figure className="rounded-[24px] bg-white p-4 sm:p-6">
-              <SmartImage
-                image={findImage('site/how-it-works')}
-                sizes="(min-width: 768px) 55vw, 100vw"
-                alt="Cross-section diagram of a Kiwi one-piece closet showing water tank, inlet, 4D flush, toilet bowl, water surface area, siphon, trapway and outlet"
-                ratio="1167 / 898"
-                imgClassName="!object-contain"
-                tone="light"
-                className="!bg-white"
-              />
+              {flushVideo ? (
+                <video
+                  src={flushVideo}
+                  poster={diagram?.fallback}
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  aria-label={diagramAlt}
+                  className="aspect-[1167/898] w-full rounded-xl bg-white object-contain"
+                />
+              ) : (
+                <FlushAnimation image={diagram} alt={diagramAlt} />
+              )}
               <figcaption className="mt-3 text-[12px] font-medium uppercase tracking-[0.16em] text-ink-soft">
                 How it works — cross-section
               </figcaption>

@@ -96,3 +96,11 @@ enabled in their operating system; they see simple fades instead. Parallax is de
 - Below 768px wide, body text is at least 16px and every button/link is at least 44 × 44px (rules at the end of
   `src/index.css`). Product cards become a swipeable row on the homepage and one card per row on `/collection`.
   Tablet and desktop layouts are unaffected.
+
+### "How it works" animation (Engineering section)
+
+The cross-section diagram is animated in code on top of Kiwi's own drawing (`src/components/FlushAnimation.tsx`,
+styles at the end of `src/index.css`): tank empties, 4D flush, siphon + trapway, refill, with synced captions,
+a pause button, and a static version for visitors who turn animation off.
+To use a real video instead, put it at `src/assets/engineering/how-it-works.mp4` and rebuild: it replaces the
+animation automatically.
