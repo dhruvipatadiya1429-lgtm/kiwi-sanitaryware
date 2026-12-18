@@ -26,7 +26,7 @@ export default function WarrantySupport() {
   ].filter(Boolean) as { icon: typeof Mail; title: string; body: string }[]
 
   return (
-    <Section tone="porcelain" labelledBy="support-heading">
+    <Section tone="porcelain" labelledBy="support-heading" className="hidden md:block">
       <Container>
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <Reveal className="md:col-span-4">

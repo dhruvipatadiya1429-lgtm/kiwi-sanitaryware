@@ -23,7 +23,7 @@ const certAlt = (name: string) =>
 
 export default function Trust() {
   return (
-    <Section tone="white" labelledBy="trust-heading">
+    <Section tone="white" labelledBy="trust-heading" className="hidden md:block">
       <Container>
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <Reveal className="md:col-span-4">

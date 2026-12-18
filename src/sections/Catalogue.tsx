@@ -11,7 +11,7 @@ const cover = findImage('site/catalogue-cover')
 
 export default function Catalogue() {
   return (
-    <Section labelledBy="catalogue-heading" className="overflow-hidden">
+    <Section labelledBy="catalogue-heading" className="hidden overflow-hidden md:block">
       <Container>
         <div className="grid items-center gap-10 rounded-[28px] bg-softGrey px-6 py-10 sm:px-10 md:grid-cols-12 md:gap-12 md:px-14 md:py-16">
           <Reveal className="md:col-span-5">

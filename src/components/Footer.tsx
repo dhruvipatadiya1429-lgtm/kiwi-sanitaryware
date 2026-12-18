@@ -26,14 +26,14 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.35fr)] md:col-span-8 md:gap-6 lg:gap-10">
-            <Col title="Explore">
+            <Col title="Explore" className="hidden sm:block">
               {categories.map((c) => (
                 <FLink key={c.slug} to={c.href}>
                   {c.live ? 'Signature Collection' : c.label}
                 </FLink>
               ))}
             </Col>
-            <Col title="Company">
+            <Col title="Company" className="hidden sm:block">
               <FLink href="/#about" onClick={section('#about')}>About</FLink>
               <FLink href="/#engineering" onClick={section('#engineering')}>Engineering</FLink>
               <FLink href="/#dealers" onClick={section('#dealers')}>Dealers</FLink>

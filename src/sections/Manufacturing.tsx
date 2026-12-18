@@ -54,7 +54,7 @@ export default function Manufacturing() {
               <div className="mt-8">{discover}</div>
             </Reveal>
           </div>
-          <RevealGroup as="ul" className="mt-14 grid gap-px overflow-hidden rounded-[20px] bg-line md:mt-20 md:grid-cols-3">
+          <RevealGroup as="ul" className="mt-14 hidden gap-px overflow-hidden rounded-[20px] bg-line md:mt-20 md:grid md:grid-cols-3">
             {principles.map((p, i) => (
               <RevealItem as="li" key={p} className="bg-porcelain p-6 md:p-8">
                 <span className="font-display text-sm text-kiwiBlue tabular-nums">0{i + 1}</span>
@@ -62,7 +62,7 @@ export default function Manufacturing() {
               </RevealItem>
             ))}
           </RevealGroup>
-          <Reveal className="mt-14 md:mt-20">
+          <Reveal className="mt-14 hidden md:mt-20 md:block">
             <blockquote className="mx-auto max-w-4xl border-t border-sage pt-10 text-center font-display text-2xl font-light leading-snug text-ink md:text-4xl">
               {vision}
             </blockquote>

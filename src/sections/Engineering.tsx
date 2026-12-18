@@ -58,14 +58,14 @@ export default function Engineering() {
           </Reveal>
         </div>
 
-        <RevealGroup as="ul" className="mt-14 grid gap-px overflow-hidden rounded-[20px] bg-white/15 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+        <RevealGroup as="ul" className="mt-10 grid gap-px overflow-hidden rounded-[20px] bg-white/15 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, line }, i) => (
-            <RevealItem as="li" key={title} className="bg-sage-deep p-6 md:p-8">
+            <RevealItem as="li" key={title} className="bg-sage-deep p-5 md:p-8">
               <div className="flex items-center justify-between">
-                <Icon aria-hidden className="h-8 w-8 text-white" strokeWidth={1.1} />
+                <Icon aria-hidden className="h-7 w-7 text-white md:h-8 md:w-8" strokeWidth={1.1} />
                 <CountUp to={i + 1} className="font-display text-sm text-white/60" />
               </div>
-              <h3 className="mt-8 font-display text-2xl font-light leading-tight">{title}</h3>
+              <h3 className="mt-4 font-display text-xl font-light leading-tight md:mt-8 md:text-2xl">{title}</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-white/80">{line}</p>
             </RevealItem>
           ))}

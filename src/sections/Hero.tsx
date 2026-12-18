@@ -184,14 +184,14 @@ export default function Hero() {
             </div>
 
             <Container className="relative flex h-full flex-col justify-end pb-24 pt-32 md:pb-28">
-              <div className={slide.framed ? 'max-w-3xl md:max-w-[42%]' : 'max-w-3xl'}>
+              <div className={slide.framed ? 'max-w-3xl md:max-w-[44%]' : 'max-w-3xl'}>
                 <p className="hero-in mb-5 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/90 md:mb-6" style={i(0)}>
                   <span aria-hidden className="h-px w-8 bg-white/70" />
                   {slide.eyebrow}
                 </p>
                 <p
                   aria-hidden
-                  className="hero-in font-display text-[46px] font-light leading-[0.98] tracking-[-0.025em] sm:text-7xl lg:text-[104px]"
+                  className="hero-in font-display text-[44px] font-light leading-[0.98] tracking-[-0.025em] sm:text-[64px] md:text-[clamp(48px,min(6.5vw,10.5vh),104px)]"
                   style={i(1)}
                 >
                   {slide.headline}

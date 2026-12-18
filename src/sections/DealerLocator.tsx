@@ -92,7 +92,7 @@ export default function DealerLocator() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="md:col-span-6">
+          <Reveal delay={0.1} className="hidden md:col-span-6 md:block">
             <div className="rounded-[24px] bg-sage-deep p-7 text-white sm:p-10">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">Coverage</p>
               <ul className="mt-6 divide-y divide-white/15 border-y border-white/15">
