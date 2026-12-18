@@ -28,6 +28,33 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
     <link rel="canonical" href="__SITE_URL__/" />
+    <!--
+      Safety net: content starts hidden so it can fade in. If the app script cannot run
+      (blocked, slow network, outdated cached page after a new deploy) the page must still show.
+    -->
+    <style>
+      .motion-off [style*="opacity:0"],
+      .motion-off [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+    </style>
+    <noscript><style>[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
+    <script>
+      (function () {
+        var html = document.documentElement
+        // App not started after 4s: show everything without animation.
+        setTimeout(function () { if (!window.__kiwiReady) html.classList.add('motion-off') }, 4000)
+        // A script file failed to load (e.g. a page cached from an older deploy): reload once to fetch the current one.
+        window.addEventListener('error', function (e) {
+          var t = e.target
+          if (t && t.tagName === 'SCRIPT') {
+            try {
+              if (sessionStorage.getItem('kiwi-reloaded')) { html.classList.add('motion-off'); return }
+              sessionStorage.setItem('kiwi-reloaded', '1')
+            } catch (err) { html.classList.add('motion-off'); return }
+            location.reload()
+          }
+        }, true)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

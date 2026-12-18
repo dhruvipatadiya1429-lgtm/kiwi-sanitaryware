@@ -1,1 +1,3 @@
-/*    /app.html   200
+# Missing build files must return a real 404 (never the app page), so browsers detect the error and recover.
+/assets/*   /404.html   404
+/*          /app.html   200
