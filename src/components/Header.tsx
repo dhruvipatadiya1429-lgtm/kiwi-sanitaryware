@@ -48,7 +48,8 @@ export default function Header() {
     if (drawerOpen) {
       lenis?.stop()
       document.documentElement.style.overflow = 'hidden'
-    } else {
+    } else if (!document.documentElement.classList.contains('intro-hold')) {
+      // (while the loading intro is up, SmoothScroll keeps scrolling held until it lifts)
       lenis?.start()
       document.documentElement.style.overflow = ''
     }

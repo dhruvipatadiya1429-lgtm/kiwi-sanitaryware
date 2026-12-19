@@ -276,3 +276,9 @@ object {
   .curve-flow, .curve-echo { animation: none; }
   .curve-shine { animation: none; transform: translateX(-520px); }
 }
+
+/* Loading intro (src/intro/introHtml.ts): hold the hero's first slide until the intro lifts. */
+.intro-hold .hero-media,
+.intro-hold .hero-zoom,
+.intro-hold .hero-in,
+.intro-hold .hero-bar { animation-play-state: paused !important; }

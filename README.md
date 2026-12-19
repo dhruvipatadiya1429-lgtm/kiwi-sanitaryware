@@ -109,3 +109,14 @@ styles at the end of `src/index.css`): tank empties, 4D flush, siphon + trapway,
 a pause button, and a static version for visitors who turn animation off.
 To use a real video instead, put it at `src/assets/engineering/how-it-works.mp4` and rebuild: it replaces the
 animation automatically.
+
+## Loading intro (logo animation)
+
+When the homepage first opens, the Kiwi logo builds itself while the site loads
+(water drop → letters rise → blue squares drop in → SANITARYWARE fades up), then the
+screen lifts away with a wave edge. It is in `src/intro/introHtml.ts`.
+
+- Shows once per browser tab, on the homepage only. Reloading in the same tab skips it.
+- Lasts at least 2.8 s (`MIN_MS`) and never more than 6 s (`MAX_MS`).
+- Visitors with "reduce motion" turned on get a short fade instead.
+- To switch it off: in `vite.config.ts`, remove `intro()` from the `plugins` list and rebuild.

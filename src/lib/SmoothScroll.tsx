@@ -29,7 +29,14 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     })
     lenisRef.current = instance
     setLenis(instance)
+    // hold scrolling while the loading intro covers the page (see src/intro/introHtml.ts)
+    const resume = () => instance.start()
+    if (document.documentElement.classList.contains('intro-hold')) {
+      instance.stop()
+      window.addEventListener('kiwi:intro-done', resume, { once: true })
+    }
     return () => {
+      window.removeEventListener('kiwi:intro-done', resume)
       instance.destroy()
       lenisRef.current = null
       setLenis(null)

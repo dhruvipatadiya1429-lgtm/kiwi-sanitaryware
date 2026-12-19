@@ -91,6 +91,16 @@ export default function Hero() {
     return () => window.clearTimeout(t)
   }, [])
 
+  // wait for the loading intro to lift before the first slide starts its clock
+  const [intro, setIntro] = useState(false)
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('intro-hold')) return
+    setIntro(true)
+    const done = () => setIntro(false)
+    window.addEventListener('kiwi:intro-done', done, { once: true })
+    return () => window.removeEventListener('kiwi:intro-done', done)
+  }, [])
+
   useEffect(() => {
     const onVis = () => setHidden(document.hidden)
     document.addEventListener('visibilitychange', onVis)
@@ -98,14 +108,14 @@ export default function Hero() {
   }, [])
 
   useEffect(() => {
-    if (paused || hidden) return
+    if (paused || hidden || intro) return
     const t = window.setTimeout(() => {
       setPrev(active)
       setActive((active + 1) % slides.length)
       setFirst(false)
     }, SLIDE_MS)
     return () => window.clearTimeout(t)
-  }, [active, paused, hidden])
+  }, [active, paused, hidden, intro])
 
   const explore = (
     <Button

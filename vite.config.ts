@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite'
 import { imagetools } from 'vite-imagetools'
 import { EMAIL, FACEBOOK_URL, INSTAGRAM_URL, PHONE, SITE_URL, isSet } from './src/config.ts'
 import { compactCode, products } from './src/data/products.ts'
+import { introBody, introHead } from './src/intro/introHtml.ts'
 
 /**
  * Writes absolute URLs (og:image, canonical) and JSON-LD into the static
@@ -57,8 +58,18 @@ function seo(): Plugin {
   }
 }
 
+/** Injects the loading intro (logo animation) so it shows before any JavaScript loads. */
+function intro(): Plugin {
+  return {
+    name: 'kiwi-intro',
+    transformIndexHtml(html) {
+      return html.replace('</head>', `    ${introHead}\n  </head>`).replace('<body>', `<body>\n    ${introBody}`)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), imagetools(), seo()],
+  plugins: [react(), imagetools(), seo(), intro()],
   server: { host: true, port: 5173 },
   preview: { host: true, port: 4173 },
 })
