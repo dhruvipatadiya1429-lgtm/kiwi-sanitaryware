@@ -282,3 +282,15 @@ object {
 .intro-hold .hero-zoom,
 .intro-hold .hero-in,
 .intro-hold .hero-bar { animation-play-state: paused !important; }
+
+/* ── Design concepts (/vibes) ─────────────────────────────────────────────── */
+.vibe-float { animation: vibe-float 2.8s ease-in-out infinite alternate; }
+@keyframes vibe-float { from { transform: translateY(0.03em); } to { transform: translateY(-0.05em); } }
+.vibe-ripple { left: 0; top: 0; transform: translate(-50%, -50%) scale(0); animation: vibe-ripple 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes vibe-ripple { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+.vibe-wave { animation: vibe-wave 11s linear infinite; }
+.vibe-wave-slow { animation: vibe-wave 19s linear infinite reverse; }
+@keyframes vibe-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .vibe-float, .vibe-ripple, .vibe-wave, .vibe-wave-slow { animation: none; }
+}

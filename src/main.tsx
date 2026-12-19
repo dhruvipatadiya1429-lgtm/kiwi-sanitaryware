@@ -44,5 +44,9 @@ const app = (
 )
 
 // The homepage ships pre-rendered (see scripts/prerender.mjs): hydrate it. Other routes render on the client.
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// If some other address was served the homepage HTML, start fresh instead of hydrating the wrong page.
+if (root.hasChildNodes() && window.location.pathname === '/') hydrateRoot(root, app)
+else {
+  root.replaceChildren()
+  createRoot(root).render(app)
+}
