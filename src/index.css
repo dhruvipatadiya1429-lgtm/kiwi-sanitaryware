@@ -255,3 +255,24 @@ object {
   .hero-slide.is-active .hero-in { animation: hero-fade 600ms ease-out both; animation-delay: 150ms; }
   .hero-slide.is-prev .hero-in { animation: none; opacity: 0; }
 }
+
+/* ── Curve divider (CurveDivider.tsx): flowing water line. Paused until on screen. */
+.curve-flow { animation: curve-flow 16s linear infinite; }
+.curve-echo { animation: curve-echo 26s linear infinite; }
+.curve-shine { animation: curve-shine 7s cubic-bezier(0.45, 0, 0.25, 1) 1.6s infinite both; }
+.curve .curve-flow,
+.curve .curve-echo,
+.curve .curve-shine { animation-play-state: paused; }
+.curve.is-live .curve-flow,
+.curve.is-live .curve-echo,
+.curve.is-live .curve-shine { animation-play-state: running; }
+@keyframes curve-flow { from { transform: translateX(0); } to { transform: translateX(-1440px); } }
+@keyframes curve-echo { from { transform: translateX(0); } to { transform: translateX(1440px); } }
+@keyframes curve-shine {
+  0% { transform: translateX(-520px); }
+  65%, 100% { transform: translateX(1960px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curve-flow, .curve-echo { animation: none; }
+  .curve-shine { animation: none; transform: translateX(-520px); }
+}
