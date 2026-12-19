@@ -50,7 +50,6 @@ preview that sharpens on load. Just drop in a large, good-quality JPG/PNG.
 |---|---|---|
 | `src/assets/products/<slug>.jpg` | One photo per product, portrait 4:5, closet centred, at least 800×1000px. File name = product slug in `src/data/products.ts`. | — |
 | `src/assets/about/` | One factory / craftsmanship photo (any name). | About section switches to a full-width text layout. |
-| `src/assets/trade.jpg` | Photo for the "For Architects & Dealers" tile. | Solid ink panel with text. |
 | `src/assets/social/` | Instagram tiles, named `1.jpg` … `6.jpg`, square. | Instagram section is hidden. |
 | `src/assets/certifications/` | Certification logos (PNG with transparent background), e.g. `bis.png`, `iso-9001.png`. **Only certificates Kiwi actually holds.** | Logo row is not shown. |
 | `src/assets/site/` | Catalogue cover, engineering diagram, home tile. | — |
@@ -120,3 +119,12 @@ screen lifts away with a wave edge. It is in `src/intro/introHtml.ts`.
 - Lasts at least 2.8 s (`MIN_MS`) and never more than 6 s (`MAX_MS`).
 - Visitors with "reduce motion" turned on get a short fade instead.
 - To switch it off: in `vite.config.ts`, remove `intro()` from the `plugins` list and rebuild.
+
+## The Index (homepage contents page)
+
+Right under the hero, `src/sections/TheIndex.tsx` lists the Signature Collection as a
+printed contents page: model number, code, name, trap and size, with a sticky photo panel
+on desktop and tap-to-open rows on phones. It reads the same `src/data/products.ts`, so
+adding or editing a product there updates the index too. The title, intro line and margin
+note are constants at the top of that file. Clicking a row (or Enter) opens the enquiry
+form pre-filled with that model.

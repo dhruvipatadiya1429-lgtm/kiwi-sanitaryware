@@ -40,8 +40,9 @@
     <style>
       .motion-off [style*="opacity:0"],
       .motion-off [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+      .motion-off [style*="clip-path"] { clip-path: none !important; }
     </style>
-    <noscript><style>[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
+    <noscript><style>[style*="opacity:0"] { opacity: 1 !important; transform: none !important; } [style*="clip-path"] { clip-path: none !important; }</style></noscript>
     <script>
       (function () {
         var html = document.documentElement

@@ -1,5 +1,6 @@
 import '@fontsource-variable/fraunces/opsz.css'
 import '@fontsource-variable/manrope/wght.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
 import './index.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'

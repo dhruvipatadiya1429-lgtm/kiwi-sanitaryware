@@ -25,6 +25,7 @@ export default {
       fontFamily: {
         display: ['"Fraunces Variable"', 'Fraunces', 'Georgia', 'serif'],
         sans: ['"Manrope Variable"', 'Manrope', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       maxWidth: {
         content: '1280px',
