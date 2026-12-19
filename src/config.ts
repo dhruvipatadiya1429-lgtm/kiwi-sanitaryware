@@ -10,7 +10,7 @@
  * Currently the Netlify address, because kiwisanitaryware.in is not live yet.
  * When the real domain is connected in Netlify, change this to 'https://kiwisanitaryware.in' and redeploy.
  */
-export const SITE_URL = 'https://singular-semifreddo-06ac86.netlify.app'
+export const SITE_URL = 'https://spectacular-starlight-22432e.netlify.app'
 
 /** Shown as written, e.g. '+91 98765 43210'. Leave '' to hide every phone row. */
 export const PHONE = ''
