@@ -99,7 +99,7 @@ export default function TheIndex() {
 
         {/* the wrapper watches the viewport: a fully clipped heading would never count as "in view" */}
         <m.header
-          className="lg:col-span-7 lg:col-start-2 lg:row-start-1"
+          className="lg:col-span-7 lg:col-start-2 lg:row-start-1 xl:col-span-6"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.5 }}
@@ -115,7 +115,7 @@ export default function TheIndex() {
           <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink/75 md:text-[17px]">{INTRO}</p>
         </m.header>
 
-        <div className="mt-10 lg:col-span-7 lg:col-start-2 lg:row-start-2 lg:mt-12">
+        <div className="mt-10 lg:col-span-7 lg:col-start-2 lg:row-start-2 lg:mt-12 xl:col-span-6">
           {/* column labels */}
           <div aria-hidden className={`${GRID} px-2 pb-2 ${LABEL}`}>
             <span>No.</span>
@@ -216,9 +216,9 @@ export default function TheIndex() {
         </div>
 
         {/* desktop: sticky photo panel that follows the active row */}
-        <aside className="hidden lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mt-12 lg:block" aria-label="Selected model">
+        <aside className="hidden lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2 lg:block xl:col-span-5 xl:col-start-8" aria-label="Selected model">
           <div className="sticky top-[92px]">
-            <div className="w-[min(100%,calc((100vh_-_342px)_*_0.8))]">
+            <div className="ml-auto w-[min(100%,calc((100vh_-_240px)_*_0.8_+_28px))]">
               <div className="flex gap-3">
                 <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-ink">
                   {/* built only on large screens: phones never download these */}
@@ -229,7 +229,7 @@ export default function TheIndex() {
                       className="absolute inset-0 transition-opacity duration-[400ms] ease-linear"
                       style={{ opacity: i === active ? 1 : 0 }}
                     >
-                      <ItemImage product={p} sizes="(min-width: 1280px) 360px, 28vw" />
+                      <ItemImage product={p} sizes="(min-width: 1280px) 520px, 34vw" />
                     </div>
                   ))}
                 </div>
@@ -252,27 +252,29 @@ export default function TheIndex() {
               </div>
             </div>
 
-            <div aria-live="polite" className="mt-5 border-t-2 border-ink pt-3">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="font-mono text-[15px] uppercase tracking-[0.04em]">{current.code}</span>
-                <span className="font-display text-[30px] font-light leading-none">{current.name}</span>
+            <div className="ml-auto w-[min(100%,calc((100vh_-_240px)_*_0.8_+_28px))]">
+              <div className="mt-3 border-t-2 border-ink pt-3">
+                {/* link sits beside the name, not at the far right, so the floating WhatsApp button never covers it */}
+                <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+                  <p aria-live="polite" className="flex items-baseline gap-4">
+                    <span className="font-mono text-[15px] uppercase tracking-[0.04em]">{current.code}</span>
+                    <span className="font-display text-[30px] font-light leading-none">{current.name}</span>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => enquire(current)}
+                    className="shrink-0 text-[15px] font-medium underline decoration-1 underline-offset-4"
+                  >
+                    Enquire {pad(active + 1)}/{pad(products.length)} →
+                  </button>
+                </div>
+                <dl aria-live="polite" className={`${MONO} mt-2 flex flex-wrap gap-x-5 gap-y-1`}>
+                  <div className="flex gap-2"><dt className="text-ink/70">W</dt><dd>{current.dimensions.w} mm</dd></div>
+                  <div className="flex gap-2"><dt className="text-ink/70">Trap</dt><dd>{current.trap}</dd></div>
+                  <div className="flex gap-2"><dt className="text-ink/70">Flush</dt><dd>{current.flush}</dd></div>
+                </dl>
               </div>
-              <dl className={`${MONO} mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5`}>
-                <dt className="text-ink/70">Width</dt>
-                <dd>{current.dimensions.w} mm</dd>
-                <dt className="text-ink/70">Trap</dt>
-                <dd>{current.trap}</dd>
-                <dt className="text-ink/70">Flush</dt>
-                <dd>{current.flush}</dd>
-              </dl>
             </div>
-            <button
-              type="button"
-              onClick={() => enquire(current)}
-              className="mt-5 text-[15px] font-medium underline decoration-1 underline-offset-4"
-            >
-              Enquire {pad(active + 1)}/{pad(products.length)} →
-            </button>
           </div>
         </aside>
       </Container>
